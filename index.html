@@ -784,18 +784,32 @@ body.objetosDesbloqueados .objetoMedalla{
 
 .board{
     position:absolute;
+    z-index:1;
     display:grid;
     grid-template-columns:repeat(2, minmax(0, 1fr));
     grid-template-rows:repeat(2, minmax(0, 1fr));
-    gap:3px;
+    gap:0;
+    padding:4% 5%;
+    box-sizing:border-box;
     overflow:hidden;
 }
 
 .puzzle-complete{
     position:absolute;
-    display:block;
-    max-width:none;
-    object-fit:fill;
+    inset:0;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px;
+    box-sizing:border-box;
+    color:#222;
+    background:transparent;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:clamp(12px, 1.4vw, 20px);
+    font-weight:700;
+    line-height:1.2;
+    text-align:center;
     pointer-events:none;
 }
 
@@ -843,41 +857,46 @@ body.objetosDesbloqueados .objetoMedalla{
     width:min(660px, calc(100vw - 150px));
     padding:8px;
     box-sizing:border-box;
-    background:#f3f3f3;
-    border:2px solid #b8b8b8;
-    border-radius:10px;
-    box-shadow:0 3px 10px #0003;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
 }
 
 .piece{
     position:relative;
     width:100%;
     aspect-ratio:1.35;
-    border:2px solid white;
-    border-radius:6px;
-    box-shadow:0 2px 5px #0005;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
     background-color:transparent;
-    background-repeat:no-repeat;
-    background-size:var(--puzzle-background-size);
-    background-position:var(--puzzle-background-position);
     box-sizing:border-box;
     cursor:grab;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2px;
+    color:#222;
+    font-family:"Trebuchet MS", sans-serif;
+    font-size:clamp(9px, 1.05vw, 15px);
+    font-weight:700;
+    line-height:1.15;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
     transition:transform .15s, box-shadow .15s;
 }
 
 .piece:hover{
     z-index:1;
     transform:scale(1.04);
-    box-shadow:0 3px 8px #0007;
 }
 
 .slot .piece{
     width:100%;
     height:100%;
     aspect-ratio:auto;
-    border:1px solid white;
-    border-radius:5px;
-    box-shadow:0 0 3px #0008;
     cursor:grab;
 }
 
@@ -2160,8 +2179,8 @@ z-index:99999;
 
 <img
 id="escena"
-src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/fondo-tres-hablando-globos-de-texto-gris.png"
-alt="Fondo">
+src="Assets_scaperoom/Bocetos/puzzle1-dialogos/fondo-tres-hablando-globos-de-texto-gris.png"
+alt="Tres personajes con contenedores grises vacíos">
 
 <div id="board1" class="board"></div>
 <div id="board2" class="board"></div>
@@ -4071,22 +4090,22 @@ const puzzles = [
 {
 board:"board1",
 number:"num1",
-image:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/globo-3-whatsapp.png",
-crop:{x:244,y:129,width:1180,height:910}
+fragments:["¿No les parece raro", "que sea la única clase", "con un grupo de", "WhatsApp?"],
+complete:"¿No les parece raro que sea la única clase con un grupo de WhatsApp?"
 },
 
 {
 board:"board2",
 number:"num2",
-image:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/globo-2-snadwich.png",
-crop:{x:241,y:113,width:1204,height:944}
+fragments:["No sé, pero me regaló", "un sandwich.", "¡Que", "buena onda!"],
+complete:"No sé, pero me regaló un sandwich. ¡Que buena onda!"
 },
 
 {
 board:"board3",
 number:"num3",
-image:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/globo-3-preferencia-alumnas-pensamientos.png",
-crop:{x:242,y:66,width:1240,height:1092}
+fragments:["Me dio la impresión", "de que tiene", "preferencia", "con las alumnas."],
+complete:"Me dio la impresión de que tiene preferencia con las alumnas."
 }
 
 ];
@@ -4189,27 +4208,7 @@ div.dataset.puzzle=index;
 
 div.id="pieza_"+index+"_"+pieza.correcta;
 div.setAttribute("aria-label","Pieza "+(pieza.correcta+1)+" del diálogo");
-
-const anchoImagen=1747;
-const altoImagen=2030;
-const escalaX=2*anchoImagen/puzzle.crop.width;
-const escalaY=2*altoImagen/puzzle.crop.height;
-const posicionX=100*(
-    (puzzle.crop.x/anchoImagen)*escalaX+pieza.columna
-)/(escalaX-1);
-const posicionY=100*(
-    (puzzle.crop.y/altoImagen)*escalaY+pieza.fila
-)/(escalaY-1);
-
-div.style.backgroundImage='url("'+puzzle.image+'")';
-div.style.setProperty(
-    "--puzzle-background-size",
-    (escalaX*100)+"% "+(escalaY*100)+"%"
-);
-div.style.setProperty(
-    "--puzzle-background-position",
-    posicionX+"% "+posicionY+"%"
-);
+div.textContent=puzzle.fragments[pieza.correcta];
 
 div.addEventListener("dragstart",e=>{
 
@@ -4247,18 +4246,13 @@ if(!correcto){
 return;
 }
 
-const imagenCompleta=document.createElement("img");
-imagenCompleta.className="puzzle-complete";
-imagenCompleta.src=puzzle.image;
-imagenCompleta.alt="Diálogo completo";
-imagenCompleta.draggable=false;
-imagenCompleta.style.width=(1747/puzzle.crop.width*100)+"%";
-imagenCompleta.style.height=(2030/puzzle.crop.height*100)+"%";
-imagenCompleta.style.left=-(puzzle.crop.x/puzzle.crop.width*100)+"%";
-imagenCompleta.style.top=-(puzzle.crop.y/puzzle.crop.height*100)+"%";
+const fraseCompleta=document.createElement("div");
+fraseCompleta.className="puzzle-complete";
+fraseCompleta.textContent=puzzle.complete;
+fraseCompleta.setAttribute("role","text");
 
 board.classList.add("completado");
-board.replaceChildren(imagenCompleta);
+board.replaceChildren(fraseCompleta);
 
 document.getElementById(puzzle.number).style.display="block";
 comprobarFinal();
