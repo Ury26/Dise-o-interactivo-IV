@@ -1377,8 +1377,16 @@ body.objetosDesbloqueados .objetoMedalla{
 }
 
 
+.phoneSelection{
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:center;
+width:min(720px, 46.8vh, calc(100vw - 32px));
+}
+
 .phone{
-width:min(640px, 49vh, calc(100vw - 32px));
+width:100%;
 aspect-ratio:360 / 700;
 height:auto;
 container-type:inline-size;
@@ -1546,35 +1554,44 @@ margin-left:auto;
 }
 
 .phrase{
+display:flex;
+align-items:center;
+justify-content:flex-start;
+box-sizing:border-box;
 cursor:pointer;
-max-width:100%;
-padding:.56cqi 1.11cqi;
-border-radius:1.11cqi;
-overflow-wrap:anywhere;
+padding:2% 10% 2% 13%;
+overflow-wrap:break-word;
 line-height:1.2;
-transition:.2s;
+font-family:inherit;
+font-weight:normal;
+text-align:left;
+color:#111;
+border:0;
+background-color:transparent;
+background-repeat:no-repeat;
+background-position:center;
+background-size:100% 100%;
+transition:filter .2s, outline-color .2s;
 }
 
 .phrase:hover{
-background:#fff2a6;
+filter:brightness(.94);
+}
+
+.phrase span{
+display:block;
+width:100%;
 }
 
 .phrase.selected{
-background:#ffe28a;
-text-decoration:underline;
-text-decoration-thickness:.06em;
-text-underline-offset:.08em;
-text-decoration-skip-ink:auto;
 font-weight:bold;
 }
 
-.phrase.reveal{
-background:#ffb3b3;
-text-decoration:underline;
-text-decoration-thickness:.06em;
-text-underline-offset:.08em;
-text-decoration-skip-ink:auto;
-font-weight:bold;
+.phrase.selected span{
+background:#ffe28a;
+border-radius:.12em;
+box-decoration-break:clone;
+-webkit-box-decoration-break:clone;
 }
 
 .footer{
@@ -1706,112 +1723,6 @@ z-index:9999;
 }
 
 
-#feedback{
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-}
-
-#feedbackImage{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-#feedbackText{
-position:absolute;
-
-top:22.14%;
-left:50%;
-transform:translateX(-50%);
-
-width:77.78%;
-height:71.43%;
-box-sizing:border-box;
-padding:4.4% 5%;
-
-overflow-y:auto;
-
-text-align:left;
-
-font-size:clamp(10px, 3.33cqi, 20px);
-line-height:1.45;
-overflow-x:hidden;
-overflow-wrap:anywhere;
-
-color:#263238;
-font-weight:normal;
-
-background:transparent;
-border:none;
-box-shadow:none;
-}
-
-#feedbackText h3{
-margin:0 0 3.33cqi;
-padding-bottom:2.5cqi;
-border-bottom:1px solid #d7e4e2;
-color:#126b62;
-font-size:clamp(12px, 4.17cqi, 24px);
-line-height:1.3;
-}
-
-#feedbackText b{
-display:inline-block;
-max-width:100%;
-box-sizing:border-box;
-padding:.83cqi 1.94cqi;
-border-radius:1.67cqi;
-overflow-wrap:anywhere;
-background:#e9f4f2;
-color:#145c54;
-}
-
-#feedbackText b:last-of-type{
-font-size:clamp(12px, 4.45cqi, 24px);
-line-height:1.2;
-
-}
-
-.frase1{
-position:absolute;
-top:38.57%;
-left:22.22%;
-width:58.33%;
-box-sizing:border-box;
-color:black;
-
-font-size:clamp(12px, 4.17cqi, 24px);
-overflow-wrap:anywhere;
-
-}
-
-.frase2{
-position:absolute;
-top:57.86%;
-left:22.22%;
-width:58.33%;
-box-sizing:border-box;
-color:black;
-
-font-size:clamp(11px, 3.89cqi, 22px);
-overflow-wrap:anywhere;
-}
-
-.frase3{
-position:absolute;
-top:70%;
-left:21.67%;
-width:58.33%;
-box-sizing:border-box;
-color:black;
-
-font-size:clamp(11px, 3.75cqi, 21px);
-overflow-wrap:anywhere;
-}
-
 #whatsapp{
 position:relative;
 width:100%;
@@ -1826,66 +1737,278 @@ display:block;
 }
 
 #checkBtn{
+display:none;
 position:absolute;
-
-top:90%;
-left:16.67%;
-
-width:66.67%;
-height:7.86%;
-
-background:transparent;
-opacity:0.5;
-
-border:none;
-cursor:pointer;
-
-z-index:1000;
-}
-
-#checkBtnOverlay{
-position:absolute;
-top:87.14%;
-left:5.56%;
-width:88.89%;
-height:11.43%;
-background:white;
-z-index:1001;
-pointer-events:none;
-}
-
-.mensajeNormal{
-position:absolute;
-top:25.71%;
-left:25%;
-width:61.11%;
-color:black;
-
-font-size:clamp(12px, 4.17cqi, 24px);
-overflow-wrap:anywhere;
-}
-
-#errorRedFlags{
-position:absolute;
-
-top:clamp(8px, 2vh, 20px);
 left:50%;
-
+top:calc(87.1% + clamp(10px, 1.5vh, 16px));
 transform:translateX(-50%);
-
-background:#fff3cd;
-color:#000;
-
-padding:10px 15px;
-
-border-radius:10px;
-
-width:min(520px, calc(100% - 32px));
-box-sizing:border-box;
-font-size:clamp(11px, 1.2vw, 14px);
+width:min(64%, 320px);
+height:clamp(44px, 6vh, 60px);
+margin:0;
+border:2px solid #176a5f;
+border-radius:999px;
+background:#128c7e;
+color:white;
+font-size:clamp(12px, 1.3vw, 16px);
 font-weight:bold;
+cursor:pointer;
+}
+
+#redFlagConfirmation{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%, -50%);
+width:84%;
+padding:5%;
+box-sizing:border-box;
+border:3px solid #d6a900;
+border-radius:16px;
+background:#fff3cd;
+box-shadow:0 10px 30px #0005;
+color:#172b27;
+font-size:clamp(20px, 6cqi, 40px);
+font-weight:bold;
+text-align:center;
+line-height:1.2;
 
 z-index:99999;
+}
+
+#redFlagSelectionInstruction{
+position:absolute;
+top:27.5%;
+left:10%;
+width:80%;
+box-sizing:border-box;
+padding:0 4%;
+margin:0;
+color:#17322e;
+text-align:center;
+font-size:clamp(9px, 3.1cqi, 16px);
+font-weight:bold;
+z-index:10;
+}
+
+.redflag.frase1,
+.redflag.frase2,
+.redflag.frase3,
+.redflag.frase4,
+.redflag.frase5{
+position:absolute;
+left:10%;
+width:78%;
+height:9.1%;
+font-size:clamp(9px, 2.8cqi, 14px);
+}
+
+.redflag.frase1{
+top:33%;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+}
+
+.redflag.frase2{
+top:42.7%;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+}
+
+.redflag.frase3{
+top:52.4%;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+}
+
+.redflag.frase4{
+top:62.1%;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+}
+
+.redflag.frase5{
+top:71.8%;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+}
+
+#redFlagMatchStage{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:clamp(8px, 1.5vh, 18px);
+box-sizing:border-box;
+padding:clamp(58px, 8vh, 78px) clamp(16px, 4vw, 48px) 20px;
+overflow:auto;
+background:#f7fbfa;
+color:#17322e;
+}
+
+#matchTitle,
+#matchInstruction{
+margin:0;
+text-align:center;
+}
+
+#matchTitle{
+font-size:clamp(18px, 2.5vw, 28px);
+}
+
+#matchInstruction{
+font-size:clamp(13px, 1.7vw, 18px);
+}
+
+.matchLayout{
+width:min(1050px, 100%);
+display:grid;
+grid-template-columns:minmax(250px, 460px) minmax(0, 1fr);
+align-items:center;
+gap:clamp(18px, 4vw, 48px);
+}
+
+.matchPhone{
+position:relative;
+width:min(460px, 48vh, 46vw);
+aspect-ratio:360 / 700;
+container-type:inline-size;
+justify-self:center;
+}
+
+.matchPhoneBackground{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+#matchFlags{
+position:absolute;
+top:24%;
+left:15%;
+width:70%;
+height:61%;
+display:flex;
+flex-direction:column;
+justify-content:space-evenly;
+gap:1%;
+}
+
+.matchFlag{
+display:flex;
+align-items:center;
+justify-content:flex-start;
+box-sizing:border-box;
+width:100%;
+min-height:0;
+flex:0 0 auto;
+aspect-ratio:832 / 457;
+padding:2% 10% 2% 13%;
+border:0;
+background-color:transparent;
+background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+background-position:center;
+background-repeat:no-repeat;
+background-size:100% 100%;
+color:#111;
+font-family:inherit;
+font-size:clamp(11px, 3.6cqi, 17px);
+line-height:1.2;
+text-align:left;
+overflow-wrap:anywhere;
+cursor:pointer;
+}
+
+.matchFlag.selected{
+outline:none;
+}
+
+.matchFlagText{
+display:block;
+width:100%;
+}
+
+.matchFlag.selected .matchFlagText span{
+background:#ffe28a;
+border-radius:.12em;
+box-decoration-break:clone;
+-webkit-box-decoration-break:clone;
+}
+
+.matchFlag.matched{
+filter:grayscale(1);
+opacity:.6;
+}
+
+.matchExplanations{
+min-width:0;
+}
+
+#matchProgress{
+margin:0 0 10px;
+font-weight:bold;
+}
+
+#matchChoices{
+display:grid;
+gap:clamp(8px, 1.2vh, 12px);
+max-height:58vh;
+overflow:auto;
+padding:3px;
+}
+
+.matchExplanation{
+padding:clamp(9px, 1.4vw, 15px);
+border:2px solid #9bb9b2;
+border-radius:10px;
+background:#fff;
+color:#17322e;
+font:inherit;
+font-size:clamp(12px, 1.5vw, 16px);
+line-height:1.35;
+text-align:left;
+cursor:pointer;
+}
+
+.matchExplanation:hover,
+.matchExplanation.selected{
+border-color:#128c7e;
+background:#e8f4f1;
+}
+
+.matchExplanation.matched{
+display:none;
+}
+
+#matchFeedback{
+min-height:1.5em;
+margin:10px 0 0;
+font-weight:bold;
+}
+
+@media(max-width:700px){
+    .phoneSelection{
+        width:min(720px, 46vh, calc(100vw - 32px));
+    }
+
+    #redFlagMatchStage{
+        justify-content:flex-start;
+        padding-top:58px;
+    }
+
+    .matchLayout{
+        grid-template-columns:minmax(0, 1fr);
+        gap:10px;
+    }
+
+    .matchPhone{
+        width:min(340px, 38vh, 86vw);
+    }
+
+    .matchFlag{
+        font-size:clamp(10px, 3.2cqi, 14px);
+    }
+
+    #matchChoices{
+        max-height:none;
+    }
 }
 
 .imgVolver{
@@ -2195,7 +2318,7 @@ z-index:99999;
 </button>
 
     <p id="instruccionAcertijo1">
-        Forma las oraciones correspondientes: arrastra cada fragmento al globo que le corresponda.
+        Forma las oraciones correspondientes arrastrando cada fragmento al globo que le corresponda.
     </p>
 
     <div id="piecesPool"></div>
@@ -2290,10 +2413,6 @@ alt="Tres personajes con contenedores grises vacíos">
 
 <div id="acertijoTelefono">
 
-    <div id="errorRedFlags" class="hidden">
-⚠️ Detectaste menos del 50% de las red flags. Inténtalo nuevamente.
-</div> 
-
   <button id="volverTelefono">
 
     <img
@@ -2304,6 +2423,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
     </button>
 
+    <div class="phoneSelection">
     <div class="phone">
 <div class="screen">
 
@@ -2344,39 +2464,36 @@ alt="Tres personajes con contenedores grises vacíos">
 
 <img
     id="chatImage"
-    src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat.png"
-    alt="Chat">
+    src="Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
+    alt="Chat vacío del profesor">
 
-<div class="mensajeNormal frase4">
-Gracias por enviarme la actividad.
+<div id="redFlagConfirmation" class="hidden" role="status" aria-live="polite">
+Todas las frases son red flags.
 </div>
 
-<div class="phrase redflag frase1">
-Si quieres te ayudo con tus tareas por mensaje en la noche, a esa hora podemos hablar más tranquilos 🌙
-</div>
+<p id="redFlagSelectionInstruction" class="hidden">
+Selecciona todas las frases que sean red flags.
+</p>
 
-<div class="phrase redflag frase2">
-No le digas a los demás, pero eres mi alumna favorita 😉
-</div>
+<button class="phrase redflag frase1" type="button" aria-pressed="false">
+<span>No le comentes a los demás, pero eres mi alumna favorita 😉.</span>
+</button>
 
-<div class="phrase redflag frase3">
-Además, prefiero que nuestras conversaciones sean por privado 🙂
-</div>
+<button class="phrase redflag frase2" type="button" aria-pressed="false">
+<span>Puedes escribirme por mensaje en la noche. A esa hora podemos hablar más tranquilos 🌙.</span>
+</button>
 
-<button id="checkBtn"></button>
+<button class="phrase redflag frase3" type="button" aria-pressed="false">
+<span>Prefiero que nuestras conversaciones sean por aquí y no en el grupo de la materia 🙂📱.</span>
+</button>
 
-<div id="checkBtnOverlay" class="hidden" aria-hidden="true"></div>
+<button class="phrase redflag frase4" type="button" aria-pressed="false">
+<span>Me gusta hablar contigo más que con el resto 😊.</span>
+</button>
 
-<div id="feedback" class="hidden">
-
-    <img
-        id="feedbackImage"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
-        alt="Corrección">
-
-    <div id="feedbackText"></div>
-
-</div>
+<button class="phrase redflag frase5" type="button" aria-pressed="false">
+<span>Mejor no menciones que hablamos tan seguido por mensajes 🤫.</span>
+</button>
 
 </div>
 
@@ -2393,9 +2510,33 @@ Además, prefiero que nuestras conversaciones sean por privado 🙂
 
 </div>
 
-</div> 
+</div>
 
-</div> 
+<button id="checkBtn" type="button">Comprobar</button>
+</div>
+
+<div id="redFlagMatchStage" class="hidden">
+    <h2 id="matchTitle">Une cada red flag con su explicación</h2>
+    <p id="matchInstruction">
+        Selecciona un mensaje y luego la explicación que le corresponde.
+    </p>
+    <div class="matchLayout">
+        <div class="matchPhone" role="group" aria-label="Mensajes para relacionar">
+            <img
+                class="matchPhoneBackground"
+                src="Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
+                alt="">
+            <div id="matchFlags"></div>
+        </div>
+        <section class="matchExplanations" aria-label="Explicaciones disponibles">
+            <p id="matchProgress"></p>
+            <div id="matchChoices"></div>
+            <p id="matchFeedback" role="status" aria-live="polite"></p>
+        </section>
+    </div>
+</div>
+
+</div>
 
 <!-- FLECHAS -->
 <button id="izq">
@@ -3266,13 +3407,20 @@ document.getElementById("siguiente");
 botonSiguiente.addEventListener(
 "click",
 ()=>{
+    if(paginaActual < imagenesIntro.length){
+        introImg.src = imagenesIntro[paginaActual];
+        paginaActual++;
+        return;
+    }
+
     intro.style.display = "none";
 
     document.getElementById("juego")
     .style.display = "block";
 
+    habitacionActual = 1;
+    paredActual = 0;
     mostrarPared();
-    abrirAcertijo1();
 });
 
 /* PAREDES */
@@ -3699,7 +3847,7 @@ puertaBtn.addEventListener("click",()=>{
         return;
     }
 
-    transicionarHabitacion(2,0);
+    transicionarHabitacion(2,1);
 
 });
 
@@ -4377,6 +4525,10 @@ document.getElementById("homeScreen")
 document.getElementById("whatsapp")
 .classList.remove("hidden");
 
+document.getElementById("checkBtn").style.display = "block";
+document.getElementById("redFlagSelectionInstruction")
+.classList.remove("hidden");
+
 }
 
 /* SELECCIÓN DE FRASES */
@@ -4388,105 +4540,231 @@ phrases.forEach(phrase=>{
 
 phrase.addEventListener("click",()=>{
 
-phrase.classList.toggle("selected");
+if(matchingPuzzleStarted){
+    return;
+}
 
+const selected = phrase.classList.toggle("selected");
+phrase.setAttribute("aria-pressed",String(selected));
+
+});
+
+phrase.addEventListener("keydown",event=>{
+    if(
+        phrase.tagName === "BUTTON" ||
+        (event.key !== "Enter" && event.key !== " ")
+    ){
+        return;
+    }
+
+    event.preventDefault();
+    phrase.click();
 });
 
 });
 
-/* COMPROBAR */
+const redFlagPairs = [
+    {
+        message:"No le comentes a los demás, pero eres mi alumna favorita 😉.",
+        explanation:"Genera favoritismo y una relación poco profesional."
+    },
+    {
+        message:"Puedes escribirme por mensaje en la noche. A esa hora podemos hablar más tranquilos 🌙.",
+        explanation:"Busca trasladar la comunicación a horarios personales."
+    },
+    {
+        message:"Prefiero que nuestras conversaciones sean por aquí y no en el grupo de la materia 🙂📱.",
+        explanation:"Reduce la transparencia al usar canales privados."
+    },
+    {
+        message:"Me gusta hablar contigo más que con el resto 😊.",
+        explanation:"Muestra una preferencia personal inapropiada hacia una estudiante."
+    },
+    {
+        message:"Mejor no menciones que hablamos tan seguido por mensajes 🤫.",
+        explanation:"Pide mantener en secreto una interacción que debería ser transparente."
+    }
+];
+
+const redFlagMatchPhases = [[0,1],[2,3],[4]];
+const matchingStage =
+document.getElementById("redFlagMatchStage");
+const matchFlagsContainer =
+document.getElementById("matchFlags");
+const matchChoicesContainer =
+document.getElementById("matchChoices");
+const matchedRedFlags = new Set();
+let matchingPuzzleStarted = false;
+let matchingPuzzleCompleted = false;
+let matchingPhase = 1;
+let selectedMatchFlag = null;
+
+function renderRedFlagMatching(){
+
+    const progress =
+        document.getElementById("matchProgress");
+    const feedback =
+        document.getElementById("matchFeedback");
+    const phaseIds = redFlagMatchPhases[matchingPhase - 1];
+
+    matchFlagsContainer.innerHTML = "";
+    matchChoicesContainer.innerHTML = "";
+
+    if(matchingPuzzleCompleted){
+        document.getElementById("matchTitle").textContent =
+            "¡Acertijo completado!";
+        document.getElementById("matchInstruction").textContent =
+            "Ahora regresa y checa la mochila.";
+        progress.textContent = "";
+        feedback.textContent = "";
+        return;
+    }
+
+    document.getElementById("matchTitle").textContent =
+        "Une cada red flag con su explicación";
+    document.getElementById("matchInstruction").textContent =
+        "Selecciona un mensaje y luego la explicación que le corresponde.";
+    progress.textContent = matchingPhase === 1
+        ? "Parte 1 de 3: relaciona las primeras dos red flags."
+        : matchingPhase === 2
+            ? "Parte 2 de 3: relaciona las siguientes dos red flags."
+            : "Parte 3 de 3: relaciona la última red flag.";
+
+    phaseIds.forEach(index=>{
+        if(matchedRedFlags.has(index)){
+            return;
+        }
+
+        const flag = document.createElement("button");
+        flag.type = "button";
+        flag.className = "matchFlag";
+        const flagText = document.createElement("span");
+        flagText.className = "matchFlagText";
+        const flagTextContent = document.createElement("span");
+        flagTextContent.textContent = redFlagPairs[index].message;
+        flagText.appendChild(flagTextContent);
+        flag.appendChild(flagText);
+        flag.setAttribute("aria-pressed",String(selectedMatchFlag === index));
+
+        if(selectedMatchFlag === index){
+            flag.classList.add("selected");
+        }
+
+        flag.addEventListener("click",()=>{
+            selectedMatchFlag = index;
+            feedback.textContent =
+                "Ahora elige la explicación correspondiente.";
+            renderRedFlagMatching();
+        });
+
+        matchFlagsContainer.appendChild(flag);
+    });
+
+    redFlagPairs.forEach((pair,index)=>{
+        if(matchedRedFlags.has(index)){
+            return;
+        }
+
+        const explanation = document.createElement("button");
+        explanation.type = "button";
+        explanation.className = "matchExplanation";
+        explanation.textContent = pair.explanation;
+        explanation.setAttribute("aria-pressed","false");
+        explanation.addEventListener("click",()=>{
+            if(selectedMatchFlag === null){
+                feedback.textContent =
+                    "Primero selecciona una red flag.";
+                return;
+            }
+
+            if(selectedMatchFlag !== index){
+                feedback.textContent =
+                    "Esa explicación no corresponde. Inténtalo otra vez.";
+                return;
+            }
+
+            matchedRedFlags.add(index);
+            selectedMatchFlag = null;
+            feedback.textContent = "¡Correcto!";
+
+            const phaseComplete = redFlagMatchPhases[matchingPhase - 1]
+                .every(id=>matchedRedFlags.has(id));
+            if(phaseComplete && matchingPhase < redFlagMatchPhases.length){
+                window.setTimeout(()=>{
+                    matchingPhase += 1;
+                    renderRedFlagMatching();
+                },700);
+                return;
+            }
+
+            if(phaseComplete){
+                completarAcertijoRedFlags();
+                return;
+            }
+
+            renderRedFlagMatching();
+        });
+
+        matchChoicesContainer.appendChild(explanation);
+    });
+}
+
+function iniciarAcertijoRedFlags(){
+
+    matchingPuzzleStarted = true;
+    document.querySelector(".phoneSelection").classList.add("hidden");
+    document.getElementById("redFlagSelectionInstruction")
+        .classList.add("hidden");
+    matchingStage.classList.remove("hidden");
+    renderRedFlagMatching();
+
+}
+
+function completarAcertijoRedFlags(){
+
+    matchingPuzzleCompleted = true;
+    estado.telefono = true;
+    document.getElementById("fondoCasilleros").src =
+        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
+    mochilaHover.style.display = "block";
+    mochilaBtn.style.display = "block";
+    renderRedFlagMatching();
+
+}
+
+/* COMPROBAR SELECCIÓN */
 
 document.getElementById("checkBtn")
 .addEventListener("click",()=>{
 
 const checkBtn = document.getElementById("checkBtn");
+const redFlags = Array.from(
+    document.querySelectorAll(".phrase.redflag")
+);
+const allRedFlagsSelected =
+    redFlags.every(flag=>flag.classList.contains("selected"));
+
 checkBtn.disabled = true;
-checkBtn.style.opacity = "0.6";
-
-const selected =
-document.querySelectorAll(".phrase.selected");
-
-const redFlags =
-document.querySelectorAll(".phrase.redflag");
-
-let aciertos = 0;
-
-selected.forEach(item=>{
-
-if(item.classList.contains("redflag")){
-aciertos++;
-}
-
+redFlags.forEach(phrase=>{
+    phrase.disabled = true;
 });
 
-const porcentaje =
-(aciertos/redFlags.length)*100;
+document.getElementById("redFlagSelectionInstruction")
+.classList.add("hidden");
 
-if(porcentaje < 50){
+if(allRedFlagsSelected){
+    iniciarAcertijoRedFlags();
+    return;
+}
 
-document.getElementById("errorRedFlags")
+document.getElementById("redFlagConfirmation")
 .classList.remove("hidden");
 
 setTimeout(()=>{
-
-document.getElementById("errorRedFlags")
-.classList.add("hidden");
-
-checkBtn.disabled = false;
-checkBtn.style.opacity = "0.5";
-
-},3000);
-
-return;
-}
-
-/* Revela todas */
-redFlags.forEach(flag=>{
-    flag.classList.add("reveal");
-});
-
-estado.telefono = true;
-document.getElementById("fondoCasilleros").src =
-    "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
-mochilaHover.style.display="block";
-mochilaBtn.style.display="block";
-
-document.getElementById("feedback").classList.remove("hidden");
-document.getElementById("checkBtnOverlay").classList.remove("hidden");
-
-document.getElementById("feedbackText").innerHTML = `
-<h3>✅ Explicación de las red flags</h3>
-
-<br>
-
-<b>"Eres mi alumna favorita 😉"</b>
-
-<br>
-
-Puede generar una relación de favoritismo y exclusividad que no es apropiada dentro del rol docente.
-
-<br><br>
-
-<b>"Podemos hablar más tranquilos en la noche 🌙"</b>
-
-<br>
-
-Buscar conversaciones privadas fuera del contexto académico y en horarios personales puede resultar inapropiado.
-
-<br><br>
-
-<b>"Prefiero que hablemos por aquí y no por el grupo 📱"</b>
-
-<br>
-
-Trasladar la comunicación a canales privados reduce la transparencia y dificulta la supervisión institucional.
-
-<br><br>
-
-<b>Revisa la mochila</b>
-
-
-`;
+    document.getElementById("redFlagConfirmation")
+    .classList.add("hidden");
+    iniciarAcertijoRedFlags();
+},5000);
 
 });
 
