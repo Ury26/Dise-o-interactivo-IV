@@ -4174,7 +4174,7 @@ window.addEventListener("message",(event)=>{
     if(
         event.source !== document.getElementById("computerPuzzleFrame").contentWindow ||
         !event.data ||
-        event.data.type !== "puzzle4-comics-complete"
+        event.data.type !== "puzzle4-complete"
     ){
         return;
     }

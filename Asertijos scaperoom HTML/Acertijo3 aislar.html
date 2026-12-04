@@ -157,9 +157,9 @@ svg{
     align-items:center;
     justify-content:center;
     box-sizing:border-box;
-    padding:72px;
-    border-left:8px solid #382d22;
-    background:linear-gradient(145deg,#f2e7d0,#d7c7a8);
+    background-position:-960px 0;
+    background-repeat:no-repeat;
+    background-size:1920px 1080px;
 }
 
 #dialogueInstruction{
@@ -178,18 +178,15 @@ svg{
 #dialogueBox{
     display:flex;
     flex-direction:column;
-    justify-content:center;
-    gap:32px;
-    width:100%;
-    min-height:460px;
-    max-height:85%;
+    justify-content:flex-start;
+    position:absolute;
+    left:6.5%;
+    top:70.9%;
+    width:88%;
+    height:23.5%;
     box-sizing:border-box;
-    padding:56px;
-    border:5px solid #382d22;
-    border-radius:24px;
-    background:#fffaf0;
-    box-shadow:0 18px 48px #0005;
-    color:#211d18;
+    padding:16px 24px;
+    color:white;
     transition:opacity .18s ease, transform .18s ease;
 }
 
@@ -200,41 +197,46 @@ svg{
 
 #dialogueSpeaker{
     align-self:flex-start;
-    padding:12px 24px;
-    border-radius:999px;
-    background:#27364c;
+    padding:0;
+    border-radius:0;
+    background:transparent;
     color:white;
-    font-size:clamp(26px, 2.1vw, 38px);
+    font-size:28px;
     font-weight:700;
 }
 
 #dialogueSpeaker.alumna{
-    background:#a35b36;
+    color:white;
 }
 
 #dialogueText{
-    margin:0;
-    font-size:clamp(30px, 2.3vw, 42px);
-    line-height:1.45;
+    margin:18px 0 0;
+    color:white;
+    font-size:28px;
+    line-height:1.25;
     overflow-wrap:anywhere;
+}
+
+#dialogueText.lastDialogue{
+    font-size:24px;
 }
 
 #dialogueNext{
     align-self:flex-end;
     min-width:190px;
-    margin:8px 0 0;
+    margin:auto 0 0;
     padding:14px 28px;
-    border:3px solid #382d22;
+    border:2px solid white;
     border-radius:999px;
-    background:#f4d36b;
-    color:#211d18;
-    font-size:clamp(24px, 1.8vw, 34px);
+    background:#262626;
+    color:white;
+    font-size:26px;
     font-weight:700;
     cursor:pointer;
 }
 
 #dialogueNext:hover:not(:disabled){
-    background:#e8c252;
+    background:#444;
 }
 
 #dialogueNext:disabled{
@@ -308,7 +310,8 @@ body.hover-reiniciar-juego #gameContainer{
         ></button>
     </div>
 
-    <section id="dialoguePanel" aria-label="Conversación entre la alumna y el profesor">
+    <section id="dialoguePanel" aria-label="Conversación entre la alumna y el profesor"
+        style="background-image:url('https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/Mitad-dialogo-prof.PNG')">
         <p id="dialogueInstruction">Selecciona un cuadro para empezar a jugar.</p>
         <div id="dialogueBox" role="group" aria-label="Diálogo actual">
             <span id="dialogueSpeaker">Profesor:</span>
@@ -349,31 +352,38 @@ const dialogueInstruction =
 const dialogueLines = [
     {
         speaker:"Profesor:",
-        text:"Antes de que te vayas, quería hablar contigo. He estado revisando las participaciones del grupo y hay ciertos estudiantes que podrían beneficiarse de una evaluación más flexible. Tú eres una de esas personas."
+        text:"Antes de que te vayas, quería hablar contigo. He estado revisando las participaciones del grupo y hay ciertos estudiantes que podrían beneficiarse de una evaluación más flexible. Tú eres una de esas personas.",
+        image:"Mitad-dialogo-prof.PNG"
     },
     {
         speaker:"Alumna:",
-        text:"Gracias, profesor. Aunque no estoy segura de haber hecho algo especial para merecerlo."
+        text:"Gracias, profesor. Aunque no estoy segura de haber hecho algo especial para merecerlo.",
+        image:"Mitad-dialogo-chica-norma.PNG"
     },
     {
         speaker:"Profesor:",
-        text:"No todos aprovechan las oportunidades cuando se les presentan. Por eso me gustaría que nos reuniéramos fuera del horario de clases para conversar con más calma. Creo que podría ayudarte mucho en la materia."
+        text:"No todos aprovechan las oportunidades cuando se les presentan. Por eso me gustaría que nos reuniéramos fuera del horario de clases para conversar con más calma. Creo que podría ayudarte mucho en la materia.",
+        image:"Mitad-dialogo-prof.PNG"
     },
     {
         speaker:"Alumna:",
-        text:"No sé si pueda... tengo otras actividades después de clases."
+        text:"No sé si pueda... tengo otras actividades después de clases.",
+        image:"Mitad-dialogo-chica.PNG"
     },
     {
         speaker:"Profesor:",
-        text:"Entiendo, pero sería una pena que perdieras una oportunidad que otros estudiantes desearían tener. Además, yo estoy haciendo el esfuerzo de dedicarte tiempo extra porque considero que tienes potencial."
+        text:"Entiendo, pero sería una pena que perdieras una oportunidad que otros estudiantes desearían tener. Además, yo estoy haciendo el esfuerzo de dedicarte tiempo extra porque considero que tienes potencial.",
+        image:"Mitad-dialogo-prof.PNG"
     },
     {
         speaker:"Alumna:",
-        text:"Bueno... si cree que es importante para mi desempeño en la asignatura, intentaré hacer espacio y asistir."
+        text:"Bueno... si cree que es importante para mi desempeño en la asignatura, intentaré hacer espacio y asistir.",
+        image:"Mitad-dialogo-chica-norma.PNG"
     },
     {
         speaker:"Profesor:",
-        text:"Perfecto, entonces te veo el jueves después de clases. Así podremos hablar con más tranquilidad y sin interrupciones."
+        text:"Perfecto, entonces te veo el jueves después de clases. Así podremos hablar con más tranquilidad y sin interrupciones.",
+        image:"Mitad-dialogo-prof.PNG"
     }
 ];
 
@@ -397,6 +407,12 @@ function mostrarDialogo(indice){
             linea.speaker === "Alumna:"
         );
         dialogueText.textContent = linea.text;
+        dialogueText.classList.toggle(
+            "lastDialogue",
+            indice === dialogueLines.length - 1
+        );
+        document.getElementById("dialoguePanel").style.backgroundImage =
+            `url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/${linea.image}")`;
         dialogueBox.classList.remove("changing");
         dialogueTransition = null;
     },180);
