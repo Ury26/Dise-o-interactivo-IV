@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Balanza de Responsabilidad</title>
+<title>Balanza de poder</title>
 
 <style>
 :root{
@@ -12,7 +12,7 @@
 
 body{
     font-family:Arial, sans-serif;
-    background:#eef5ff url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/fondo-balanza.png") center / cover fixed no-repeat;
+    background:#eef5ff url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/fondo-balanza.png") center / cover fixed no-repeat;
     text-align:center;
     margin:0;
     padding:20px;
@@ -58,6 +58,64 @@ h1{
     height:390px;
     margin:0 auto;
     transform:translateY(10px);
+}
+
+.globo-caracteristicas{
+    position:absolute;
+    top:-8px;
+    z-index:3;
+    display:none;
+    width:min(230px, 18vw);
+    box-sizing:border-box;
+    padding:5px 8px;
+    border:2px solid #31546c;
+    border-radius:14px;
+    background:#fff;
+    color:#1d3557;
+    box-shadow:0 4px 12px rgba(0,0,0,.28);
+    font-size:clamp(10px, .75vw, 11px);
+    line-height:1.1;
+    text-align:left;
+}
+
+.globo-caracteristicas.visible{
+    display:block;
+}
+
+.globo-caracteristicas::after{
+    position:absolute;
+    bottom:-6px;
+    left:50%;
+    width:8px;
+    height:8px;
+    transform:translateX(-50%) rotate(45deg);
+    border-right:2px solid #31546c;
+    border-bottom:2px solid #31546c;
+    background:#fff;
+    content:"";
+}
+
+.globo-caracteristicas p{
+    margin:0;
+}
+
+.globo-caracteristicas > strong{
+    display:block;
+    margin-bottom:3px;
+}
+
+.globo-caracteristicas p + p{
+    margin-top:2px;
+    padding-top:2px;
+    border-top:1px solid #d4dfe7;
+}
+
+#caracteristicasAlumna{
+    left:calc(28% - 115px);
+}
+
+#caracteristicasProfesor{
+    right:calc(28% - 115px);
 }
 
 .base{
@@ -161,7 +219,7 @@ h1{
 .personas{
     display:flex;
     position:absolute;
-    top:45px;
+    top:6px;
     left:0;
     width:100%;
     padding:0 12%;
@@ -184,7 +242,7 @@ h1{
     min-height:380px;
     padding:68px 50px;
     border:0;
-    background:var(--color-contenedor-texto) url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle4-laberinto/cuadrado-laberinto-sinfondo.png") center / 174% 138% no-repeat;
+    background:var(--color-contenedor-texto) url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle4-laberinto/cuadrado-laberinto-sinfondo.png") center / 174% 138% no-repeat;
     color:#fff;
     line-height:1.55;
     font-size:16px;
@@ -317,6 +375,14 @@ h1{
 
 @media(max-width:1200px){
 
+    #caracteristicasAlumna{
+        left:calc(24% - min(110px, 13vw));
+    }
+
+    #caracteristicasProfesor{
+        right:calc(24% - min(110px, 13vw));
+    }
+
     .balance-layout{
         grid-template-columns:minmax(0, 1fr);
         gap:0;
@@ -337,10 +403,30 @@ h1{
         width:calc(100% - 24px);
     }
 
+    .globo-caracteristicas{
+        width:min(220px, 26vw);
+    }
+
     #mensaje{
         width:min(340px, 100%);
         margin:120px auto 20px;
         font-size:16px;
+    }
+}
+
+@media(max-width:440px){
+    .globo-caracteristicas{
+        width:min(150px, 42vw);
+        padding:5px 6px;
+        font-size:10px;
+    }
+
+    #caracteristicasAlumna{
+        left:calc(31% - min(75px, 21vw));
+    }
+
+    #caracteristicasProfesor{
+        right:calc(31% - min(75px, 21vw));
     }
 }
 
@@ -446,7 +532,7 @@ h1{
 
 <div id="game">
 
-<h1>Balanza de Responsabilidad</h1>
+<h1>Balanza de poder</h1>
 
 <div class="balance-layout">
 
@@ -457,13 +543,22 @@ h1{
 </div>
 
 <div class="balanza-container">
-<img class="base" src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/base-balanza.png" alt="">
+<img class="base" src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/base-balanza.png" alt="">
+
+<div id="caracteristicasAlumna" class="globo-caracteristicas" role="status" aria-label="Factores de la alumna" aria-live="polite">
+    <strong>Factores:</strong>
+    <div class="lista-factores"></div>
+</div>
+<div id="caracteristicasProfesor" class="globo-caracteristicas" role="status" aria-label="Factores del profesor" aria-live="polite">
+    <strong>Factores:</strong>
+    <div class="lista-factores"></div>
+</div>
 
 <div class="barra" id="barra">
 
-<img class="palo-balanza" src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/palo-blanza.png" alt="">
-<img class="contenedor contenedor-izq" src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/contenedor-uno-balanza.png" alt="">
-<img class="contenedor contenedor-der" src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/contenedor-dos-balanza.png" alt="">
+<img class="palo-balanza" src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/palo-blanza.png" alt="">
+<img class="contenedor contenedor-izq" src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/contenedor-uno-balanza.png" alt="">
+<img class="contenedor contenedor-der" src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle5-balanza/contenedor-dos-balanza.png" alt="">
 
 <div
 class="cubos cubos-izq"
@@ -494,7 +589,7 @@ role="group">
     >
         <img
             id="llaveRecompensa"
-            src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/llave_amarilla.png"
+            src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/llave_amarilla.png"
             alt="Llave amarilla obtenida"
         >
     </button>
@@ -513,49 +608,55 @@ role="group">
 const objetosDelAcertijo = [
     {
         id:"celular",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Celular-objeto.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Celular-objeto.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Celular-objeto.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Celular-objeto.png",
         nombre:"Celular",
+        caracteristicas:["Edad"],
         lado:"alumna",
         peso:1
     },
     {
         id:"escultura",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/escultura.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/escultura.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/escultura.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/escultura.png",
         nombre:"Escultura",
+        caracteristicas:["Rol institucional"],
         lado:"alumna",
         peso:1
     },
     {
         id:"chica",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/chica-estatua.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/chica-estatua.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/chica-estatua.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/chica-estatua.png",
         nombre:"Estatua de chica",
+        caracteristicas:["Género"],
         lado:"alumna",
         peso:1
     },
     {
         id:"certificado",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Certificado-objeto.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Certificado-objeto.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Certificado-objeto.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Certificado-objeto.png",
         nombre:"Certificado",
+        caracteristicas:["Figura de autoridad"],
         lado:"profesor",
         peso:2
     },
     {
         id:"profesor",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/profesor-estatua.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/profesor-estatua.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/profesor-estatua.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/profesor-estatua.png",
         nombre:"Estatua del profesor",
+        caracteristicas:["Mayor edad que la alumna","Género"],
         lado:"profesor",
         peso:2
     },
     {
         id:"medalla",
-        inventario:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/medalla.png",
-        imagen:"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/medalla.png",
+        inventario:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/medalla.png",
+        imagen:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/medalla.png",
         nombre:"Medalla",
+        caracteristicas:["Experiencia"],
         lado:"profesor",
         peso:2
     }
@@ -565,6 +666,10 @@ const bandejaObjetos = document.getElementById("bandejaObjetos");
 const estadoObjetos = document.getElementById("estadoObjetos");
 const cubosAlumna = document.getElementById("cubosAlumna");
 const cubosProfesor = document.getElementById("cubosProfesor");
+const globosCaracteristicas = {
+    alumna:document.getElementById("caracteristicasAlumna"),
+    profesor:document.getElementById("caracteristicasProfesor")
+};
 const objetosEnBandeja = new Map();
 const objetosColocados = new Set();
 const pesosPorLado = {alumna:0, profesor:0};
@@ -609,9 +714,18 @@ function colocarObjeto(id, ladoDestino){
     imagen.alt = objeto.nombre;
 
     (ladoDestino === "alumna" ? cubosAlumna : cubosProfesor).appendChild(imagen);
+    const globo = globosCaracteristicas[ladoDestino];
+    const listaFactores = globo.querySelector(".lista-factores");
+    objeto.caracteristicas.forEach(factor=>{
+        const elemento = document.createElement("p");
+        elemento.textContent = factor;
+        listaFactores.appendChild(elemento);
+    });
+    globo.classList.add("visible");
     ficha.remove();
     objetosEnBandeja.delete(id);
     objetosColocados.add(id);
+    window.parent.postMessage({type:"puzzle5-item-used", id:objeto.id},"*");
     pesosPorLado[ladoDestino] += objeto.peso;
 
     actualizarBalanza();

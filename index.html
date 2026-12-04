@@ -299,7 +299,7 @@ body.objetosDesbloqueados .objetoMedalla{
     border:0;
     border-radius:0;
     background-color:transparent;
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
     background-position:center;
     background-repeat:no-repeat;
     background-size:contain;
@@ -320,7 +320,7 @@ body.objetosDesbloqueados .objetoMedalla{
     border:0;
     border-radius:0;
     background-color:transparent;
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
     background-position:center;
     background-repeat:no-repeat;
     background-size:contain;
@@ -330,11 +330,11 @@ body.objetosDesbloqueados .objetoMedalla{
 }
 
 #backComputerPuzzle:hover{
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
 }
 
 #backBalancePuzzle:hover{
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
 }
 
 #backComputerPuzzle:focus-visible{
@@ -402,7 +402,7 @@ body.objetosDesbloqueados .objetoMedalla{
     border:0;
     border-radius:0;
     background-color:transparent;
-    background-image:url("Assets_scaperoom/Bocetos/puzzle4-laberinto/boton-amarillo.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle4-laberinto/boton-amarillo.png");
     background-position:center;
     background-repeat:no-repeat;
     background-size:100% 100%;
@@ -416,7 +416,7 @@ body.objetosDesbloqueados .objetoMedalla{
 #continuarExploracion:hover{
     transform:translateY(-2px);
     background-color:transparent;
-    background-image:url("Assets_scaperoom/Bocetos/puzzle4-laberinto/boton-amarillo-hover.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle4-laberinto/boton-amarillo-hover.png");
     box-shadow:none;
 }
 
@@ -650,7 +650,7 @@ body.objetosDesbloqueados .objetoMedalla{
     border:0;
     border-radius:0;
     background-color:transparent;
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png");
     background-position:center;
     background-repeat:no-repeat;
     background-size:contain;
@@ -659,7 +659,7 @@ body.objetosDesbloqueados .objetoMedalla{
 }
 
 #backFrisoPuzzle:hover{
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png");
 }
 
 #backFrisoPuzzle:focus-visible{
@@ -1065,13 +1065,33 @@ body.objetosDesbloqueados .objetoMedalla{
 
 .slotInventario{
 
-    width:clamp(42px, 5vw, 70px);
-    height:clamp(42px, 5vw, 70px);
+    width:clamp(28px, 5vw, 70px);
+    height:clamp(28px, 5vw, 70px);
     flex:0 0 auto;
+    box-sizing:border-box;
 
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
     border:2px solid white;
 
     background:#333;
+}
+
+.slotInventario.vacio{
+    border:0;
+    background:transparent;
+}
+
+.slotInventario img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.slotInventario.consumido{
+    display:none;
 }
 
 .slotInventario.llaveAmarillaSeleccionada{
@@ -1289,6 +1309,18 @@ body.objetosDesbloqueados .objetoMedalla{
     z-index:40000;
     justify-content:center;
     align-items:center;
+    font-family:"Comic Sans MS","Trebuchet MS",sans-serif;
+}
+
+#acertijoTelefono button,
+#acertijoTelefono input,
+#acertijoTelefono select,
+#acertijoTelefono textarea{
+    font-family:inherit;
+}
+
+#acertijoTelefono.completionMode{
+    z-index:1000000;
 }
 
 #volverTelefono{
@@ -1804,27 +1836,27 @@ font-size:clamp(9px, 2.8cqi, 14px);
 
 .redflag.frase1{
 top:33%;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
 }
 
 .redflag.frase2{
 top:42.7%;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
 }
 
 .redflag.frase3{
 top:52.4%;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
 }
 
 .redflag.frase4{
 top:62.1%;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
 }
 
 .redflag.frase5{
 top:71.8%;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-mediano-variacion1.png");
 }
 
 #redFlagMatchStage{
@@ -1833,13 +1865,18 @@ inset:0;
 display:flex;
 flex-direction:column;
 align-items:center;
-justify-content:center;
-gap:clamp(8px, 1.5vh, 18px);
+justify-content:flex-start;
+gap:clamp(6px, 1vh, 12px);
 box-sizing:border-box;
-padding:clamp(58px, 8vh, 78px) clamp(16px, 4vw, 48px) 20px;
-overflow:auto;
+padding:clamp(104px, 12vh, 128px) clamp(16px, 4vw, 48px) 16px;
+overflow:hidden;
 background:#f7fbfa;
 color:#17322e;
+}
+
+#redFlagMatchStage.completed{
+justify-content:center;
+padding:24px;
 }
 
 #matchTitle,
@@ -1856,6 +1893,18 @@ font-size:clamp(18px, 2.5vw, 28px);
 font-size:clamp(13px, 1.7vw, 18px);
 }
 
+#matchInstruction.completionMessage{
+max-width:min(720px, calc(100vw - 48px));
+padding:clamp(24px, 5vw, 48px);
+border:2px solid #9bb9b2;
+border-radius:16px;
+background:#fff;
+box-shadow:0 12px 32px #0002;
+font-size:clamp(24px, 4vw, 40px);
+font-weight:bold;
+line-height:1.35;
+}
+
 .matchLayout{
 width:min(1050px, 100%);
 display:grid;
@@ -1866,7 +1915,7 @@ gap:clamp(18px, 4vw, 48px);
 
 .matchPhone{
 position:relative;
-width:min(460px, 48vh, 46vw);
+width:min(460px, 38vh, 46vw);
 aspect-ratio:360 / 700;
 container-type:inline-size;
 justify-self:center;
@@ -1903,7 +1952,7 @@ aspect-ratio:832 / 457;
 padding:2% 10% 2% 13%;
 border:0;
 background-color:transparent;
-background-image:url("Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
+background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/Burbuja-texto-grande-variacion1.png");
 background-position:center;
 background-repeat:no-repeat;
 background-size:100% 100%;
@@ -1913,23 +1962,11 @@ font-size:clamp(11px, 3.6cqi, 17px);
 line-height:1.2;
 text-align:left;
 overflow-wrap:anywhere;
-cursor:pointer;
-}
-
-.matchFlag.selected{
-outline:none;
 }
 
 .matchFlagText{
 display:block;
 width:100%;
-}
-
-.matchFlag.selected .matchFlagText span{
-background:#ffe28a;
-border-radius:.12em;
-box-decoration-break:clone;
--webkit-box-decoration-break:clone;
 }
 
 .matchFlag.matched{
@@ -1949,8 +1986,6 @@ font-weight:bold;
 #matchChoices{
 display:grid;
 gap:clamp(8px, 1.2vh, 12px);
-max-height:58vh;
-overflow:auto;
 padding:3px;
 }
 
@@ -1990,24 +2025,54 @@ font-weight:bold;
 
     #redFlagMatchStage{
         justify-content:flex-start;
-        padding-top:58px;
+        padding-top:clamp(108px, 18vh, 124px);
     }
 
     .matchLayout{
-        grid-template-columns:minmax(0, 1fr);
-        gap:10px;
+        grid-template-columns:minmax(0, .68fr) minmax(0, 1fr);
+        gap:8px;
     }
 
     .matchPhone{
-        width:min(340px, 38vh, 86vw);
+        width:min(100%, 36vw, 30vh, 340px);
+    }
+
+    #matchFlags{
+        left:10%;
+        width:80%;
     }
 
     .matchFlag{
-        font-size:clamp(10px, 3.2cqi, 14px);
+        padding:2% 5% 2% 8%;
+        font-size:clamp(7.5px, 3.2cqi, 12px);
+    }
+
+    .matchExplanations{
+        font-size:11px;
+    }
+
+    #matchProgress{
+        margin-bottom:4px;
+        font-size:11px;
+        line-height:1.15;
     }
 
     #matchChoices{
-        max-height:none;
+        gap:4px;
+        padding:2px;
+    }
+
+    .matchExplanation{
+        padding:5px;
+        font-size:10px;
+        line-height:1.15;
+    }
+
+    #matchFeedback{
+        min-height:1em;
+        margin-top:4px;
+        font-size:10px;
+        line-height:1.1;
     }
 }
 
@@ -2073,11 +2138,11 @@ font-weight:bold;
 <div id="intro" style="display:none;">
 
     <img id="introImg"
-         src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/1-comic-inicio.png">
+         src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/Pagina1-comic-inicio.PNG">
 
     <button id="siguiente" aria-label="Siguiente">
         <img
-            src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-derecha-negra.png"
+            src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-derecha-negra.png"
             alt="">
     </button>
 
@@ -2089,18 +2154,18 @@ font-weight:bold;
 <div id="paredProfesor" class="pared">
 
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared1-escritorio.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared1-escritorio.png"
         id="baseWall"
     >
 
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared1-escritorio-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared1-escritorio-hover.png"
         id="hoverWall"
     >
 
     <div id="monitorDialogos">
         <img
-            src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/monitos-trasparente.png"
+            src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/monitos-trasparente.png"
             alt=""
         >
     </div>
@@ -2109,8 +2174,8 @@ font-weight:bold;
     <img
         id="objetoChicaEscritorio"
         class="objetoRecogible"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/chica-estatua.png"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/chica-estatua.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/chica-estatua.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/chica-estatua.png"
         alt="Recoger estatua de chica"
         role="button"
         tabindex="0"
@@ -2123,12 +2188,12 @@ font-weight:bold;
 <div id="paredCasilleros" class="pared">
 
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros.png"
         id="baseWallCasilleros"
     >
 
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-hover.png"
         id="hoverWallCasilleros"
     >
     <button
@@ -2147,13 +2212,13 @@ font-weight:bold;
 
     <img
         id="baseFriso"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-cerrado.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-cerrado.png"
         alt="Friso cerrado"
     >
 
     <img
         id="hoverFriso"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-cerrado-hover-completo.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-cerrado-hover-completo.png"
         alt=""
     >
 
@@ -2177,8 +2242,8 @@ font-weight:bold;
     <img
         id="objetoChicaFriso"
         class="objetoRecogible"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/escultura.png"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/escultura.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/escultura.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/escultura.png"
         alt="Recoger escultura"
         role="button"
         tabindex="0"
@@ -2192,12 +2257,12 @@ font-weight:bold;
 
     <img
         id="basePuerta"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-cerrada.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-cerrada.png"
         alt="Puerta cerrada"
     >
     <img
         id="hoverPuerta"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-cerrada-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-cerrada-hover.png"
         alt=""
     >
     <button
@@ -2212,7 +2277,7 @@ font-weight:bold;
 
 <div id="paredBalance" class="pared">
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-balance.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-balance.png"
         alt="Balanza"
     >
     <button
@@ -2224,7 +2289,7 @@ font-weight:bold;
 
 <div id="paredComputadora" class="pared">
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-computadora.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-computadora.png"
         alt="Computadora"
     >
     <button
@@ -2237,7 +2302,7 @@ font-weight:bold;
 
 <div id="paredPuertaHabitacion2" class="pared">
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-puerta.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-puerta.png"
         alt="Puerta abierta"
     >
     <button
@@ -2249,29 +2314,29 @@ font-weight:bold;
 
 <div id="paredEstante" class="pared">
     <img
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-estanteria-vacia.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/habitacion2/habitacion2-estanteria-vacia.png"
         alt="Estantería vacía"
     >
     <img
         class="objetoCertificado"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Certificado-objeto.png"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Certificado-objeto.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Certificado-objeto.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Certificado-objeto.png"
         alt="Certificado en la estantería"
         role="button"
         tabindex="0"
     >
     <img
         class="objetoEstatua"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/profesor-estatua.png"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/profesor-estatua.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/profesor-estatua.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/profesor-estatua.png"
         alt="Estatua del profesor en la estantería"
         role="button"
         tabindex="0"
     >
     <img
         class="objetoMedalla"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/medalla.png"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/medalla.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/medalla.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/medalla.png"
         alt="Medalla en la estantería"
         role="button"
         tabindex="0"
@@ -2311,7 +2376,7 @@ font-weight:bold;
 
     <img
         class="imgVolver"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
         alt="Volver"
     >
 
@@ -2327,7 +2392,7 @@ font-weight:bold;
 
 <img
 id="escena"
-src="Assets_scaperoom/Bocetos/puzzle1-dialogos/fondo-tres-hablando-globos-de-texto-gris.png"
+src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle1-dialogos/fondo-tres-hablando-globos-de-texto-gris.png"
 alt="Tres personajes con contenedores grises vacíos">
 
 <div id="board1" class="board"></div>
@@ -2364,7 +2429,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
     <img
         class="imgVolver"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
         alt="Volver"
     >
 
@@ -2372,23 +2437,23 @@ alt="Tres personajes con contenedores grises vacíos">
 
     <img
         id="fondoCasilleros"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png"
     >
 
     <img
         id="telefonoHover"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono-hover.png"
     >
 
     <img
         id="mochilaHover"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-mochila-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-mochila-hover.png"
         alt=""
     >
 
     <img
         id="tijerasHover"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-tijeras-ventana-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-tijeras-ventana-hover.png"
         alt=""
     >
 
@@ -2396,8 +2461,8 @@ alt="Tres personajes con contenedores grises vacíos">
     <img
         id="objetoCelularRecogible"
         class="objetoRecogible"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Celular-objeto.png"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/Celular-objeto.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Celular-objeto.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Celular-objeto.png"
         alt="Recoger teléfono"
         role="button"
         tabindex="0"
@@ -2405,7 +2470,7 @@ alt="Tres personajes con contenedores grises vacíos">
     <button id="mochilaBtn" aria-label="Revisar la mochila"></button>
     <button
         id="tijerasBtn"
-        data-inventario="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/tijera.png"
+        data-inventario="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/tijera.png"
         aria-label="Recoger las tijeras"
     ></button>
 
@@ -2417,7 +2482,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
     <img
         class="imgVolver"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png"
         alt="Volver"
     >
 
@@ -2434,7 +2499,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
     <img
         id="lockImage"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-hover.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-hover.png"
         alt="Bloqueo">
 
     <input id="pin" maxlength="3">
@@ -2449,7 +2514,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
 <img
     id="homeImage"
-    src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio.png"
+    src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio.png"
     alt="Inicio">
 
 <button id="teamsBtn"></button>
@@ -2464,7 +2529,7 @@ alt="Tres personajes con contenedores grises vacíos">
 
 <img
     id="chatImage"
-    src="Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
+    src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
     alt="Chat vacío del profesor">
 
 <div id="redFlagConfirmation" class="hidden" role="status" aria-live="polite">
@@ -2501,7 +2566,7 @@ Selecciona todas las frases que sean red flags.
 
     <img
         id="popupImage"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-pop-up-.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-pop-up-.png"
         alt="Popup">
 
     <button id="popupOkBtn"></button>
@@ -2517,14 +2582,14 @@ Selecciona todas las frases que sean red flags.
 
 <div id="redFlagMatchStage" class="hidden">
     <h2 id="matchTitle">Une cada red flag con su explicación</h2>
-    <p id="matchInstruction">
-        Selecciona un mensaje y luego la explicación que le corresponde.
+    <p id="matchInstruction" aria-live="polite">
+        Elige la explicación que corresponde a la red flag mostrada.
     </p>
     <div class="matchLayout">
         <div class="matchPhone" role="group" aria-label="Mensajes para relacionar">
             <img
                 class="matchPhoneBackground"
-                src="Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
+                src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-chat-vacio.png"
                 alt="">
             <div id="matchFlags"></div>
         </div>
@@ -2543,7 +2608,7 @@ Selecciona todas las frases que sean red flags.
 
     <img
         id="imgIzq"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-izquierda-negra.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-izquierda-negra.png"
         alt="Izquierda"
     >
 
@@ -2553,7 +2618,7 @@ Selecciona todas las frases que sean red flags.
 
     <img
         id="imgDer"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-derecha-negra.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-derecha-negra.png"
         alt="Derecha"
     >
 
@@ -2563,7 +2628,7 @@ Selecciona todas las frases que sean red flags.
 
     <img
         id="imgInventario"
-        src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-arriba-blanco.png"
+        src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-arriba-blanco.png"
         alt="Inventario"
     >
 
@@ -2577,15 +2642,15 @@ Selecciona todas las frases que sean red flags.
 
     <div id="contenedorInventario">
 
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
-        <div class="slotInventario"></div>
+        <div class="slotInventario" data-item-id="tijeras"></div>
+        <div class="slotInventario" data-item-id="llaveAzul"></div>
+        <div class="slotInventario" data-item-id="llaveAmarilla"></div>
+        <div class="slotInventario" data-item-id="medalla"></div>
+        <div class="slotInventario" data-item-id="profesor"></div>
+        <div class="slotInventario" data-item-id="escultura"></div>
+        <div class="slotInventario" data-item-id="chica"></div>
+        <div class="slotInventario" data-item-id="certificado"></div>
+        <div class="slotInventario" data-item-id="celular"></div>
 
     </div>
 
@@ -2632,8 +2697,87 @@ let estado = {
 let inventario = [];
 let llaveAmarillaOculta = false;
 
-const imagenLlaveAmarilla =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/llave_amarilla.png";
+const imagenesInventario = {
+    tijeras:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/tijera.png",
+    llaveAzul:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/llave_azul.png",
+    llaveAmarilla:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/llave_amarilla.png",
+    medalla:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/medalla.png",
+    profesor:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/profesor-estatua.png",
+    escultura:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/escultura.png",
+    chica:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/chica-estatua.png",
+    certificado:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Certificado-objeto.png",
+    celular:
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos%20de%20los%20fondos/Celular-objeto.png"
+};
+
+const configuracionSlotsInventario = [
+    {
+        id:"tijeras",
+        imagen:imagenesInventario.tijeras,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Tijeras-activa.PNG",
+        nombre:"Tijeras"
+    },
+    {
+        id:"llaveAzul",
+        imagen:imagenesInventario.llaveAzul,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Llave-silueta.PNG",
+        nombre:"Llave azul"
+    },
+    {
+        id:"llaveAmarilla",
+        imagen:imagenesInventario.llaveAmarilla,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Llave-silueta.PNG",
+        nombre:"Llave amarilla"
+    },
+    {
+        id:"medalla",
+        imagen:imagenesInventario.medalla,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Medalla-silueta.PNG",
+        nombre:"Medalla"
+    },
+    {
+        id:"profesor",
+        imagen:imagenesInventario.profesor,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Hombre-silueta.PNG",
+        nombre:"Estatua del profesor"
+    },
+    {
+        id:"escultura",
+        imagen:imagenesInventario.escultura,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Escultura-silueta.PNG",
+        nombre:"Escultura"
+    },
+    {
+        id:"chica",
+        imagen:imagenesInventario.chica,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Chica-escultura-silueta.PNG",
+        nombre:"Estatua de chica"
+    },
+    {
+        id:"certificado",
+        imagen:imagenesInventario.certificado,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Certificado-silueta.PNG",
+        nombre:"Certificado"
+    },
+    {
+        id:"celular",
+        imagen:imagenesInventario.celular,
+        silueta:"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/Celular-silueta.PNG",
+        nombre:"Celular"
+    }
+];
+
+const imagenLlaveAmarilla = imagenesInventario.llaveAmarilla;
+const imagenLlaveAzul = imagenesInventario.llaveAzul;
+const imagenTijeras = imagenesInventario.tijeras;
 
 const menuInicio =
 document.getElementById("menuInicio");
@@ -2661,7 +2805,7 @@ const audioToggle =
 document.getElementById("audioToggle");
 
 const backgroundMusic =
-new Audio(new URL("Juego.m4a",document.baseURI).href);
+new Audio("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Juego.m4a");
 
 backgroundMusic.loop = true;
 backgroundMusic.preload = "auto";
@@ -3122,10 +3266,10 @@ const imagenBotonInventario =
 document.getElementById("imgInventario");
 
 const iconoInventarioOculto =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-arriba-blanco.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-arriba-blanco.png";
 
 const iconoInventarioVisible =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-abajo-blanco.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/flecha-abajo-blanco.png";
 
 let inventarioVisible = false;
 let temporizadorInventario = null;
@@ -3206,6 +3350,16 @@ function mostrarBotonInventario(){
 
 function agregarInventario(imagen){
 
+    const espacioInventario = obtenerSlotInventario(imagen);
+
+    if(espacioInventario.dataset.consumido === "true"){
+        throw new Error("No se puede volver a agregar un objeto ya utilizado.");
+    }
+
+    if(inventario.includes(imagen)){
+        return;
+    }
+
     inventario.push(imagen);
 
     actualizarInventario();
@@ -3213,7 +3367,53 @@ function agregarInventario(imagen){
 
 }
 
-function animarObjetoAlInventario(imagen, origen, inicio, indice){
+function obtenerConfiguracionInventario(imagen){
+
+    const configuracion = configuracionSlotsInventario.find(
+        elemento=>elemento.imagen === imagen
+    );
+
+    if(!configuracion){
+        throw new Error(`No hay una ranura configurada para ${imagen}.`);
+    }
+
+    return configuracion;
+
+}
+
+function obtenerSlotInventario(imagen){
+
+    const configuracion = obtenerConfiguracionInventario(imagen);
+    const espacioInventario = Array.from(
+        document.querySelectorAll(".slotInventario")
+    ).find(slot=>slot.dataset.itemId === configuracion.id);
+
+    if(!espacioInventario){
+        throw new Error(`No existe la ranura de inventario ${configuracion.id}.`);
+    }
+
+    return espacioInventario;
+
+}
+
+function consumirInventario(imagen){
+
+    const espacioInventario = obtenerSlotInventario(imagen);
+    const indice = inventario.indexOf(imagen);
+
+    if(indice === -1){
+        return false;
+    }
+
+    inventario.splice(indice,1);
+    espacioInventario.dataset.consumido = "true";
+    actualizarInventario();
+
+    return true;
+
+}
+
+function animarObjetoAlInventario(imagen, origen, inicio){
 
     if(!origen){
         return;
@@ -3225,11 +3425,9 @@ function animarObjetoAlInventario(imagen, origen, inicio, indice){
         return;
     }
 
-    const espacioInventario =
-        document.querySelectorAll(".slotInventario")[indice];
-    const imagenEnInventario = espacioInventario
-        ? espacioInventario.querySelector("img")
-        : null;
+    const espacioInventario = obtenerSlotInventario(imagen);
+    const imagenEnInventario =
+        espacioInventario.querySelector(".imagenInventario");
 
     if(imagenEnInventario){
         imagenEnInventario.style.visibility = "hidden";
@@ -3247,18 +3445,17 @@ function animarObjetoAlInventario(imagen, origen, inicio, indice){
     document.body.appendChild(objetoAnimado);
 
     setTimeout(()=>{
-        const espacios = document.querySelectorAll(".slotInventario");
-        const espacio = espacios[indice];
-        const destino = espacio
-            ? espacio.getBoundingClientRect()
-            : panelInventario.getBoundingClientRect();
+        const destino = espacioInventario.classList.contains("consumido")
+            ? panelInventario.getBoundingClientRect()
+            : espacioInventario.getBoundingClientRect();
+        const tamañoFinal = Math.min(42,destino.width,destino.height);
 
         objetoAnimado.style.left =
-            `${destino.left + (destino.width - 42) / 2}px`;
+            `${destino.left + (destino.width - tamañoFinal) / 2}px`;
         objetoAnimado.style.top =
-            `${destino.top + (destino.height - 42) / 2}px`;
-        objetoAnimado.style.width = "42px";
-        objetoAnimado.style.height = "42px";
+            `${destino.top + (destino.height - tamañoFinal) / 2}px`;
+        objetoAnimado.style.width = `${tamañoFinal}px`;
+        objetoAnimado.style.height = `${tamañoFinal}px`;
         objetoAnimado.style.opacity = "0";
 
         setTimeout(()=>{
@@ -3296,7 +3493,7 @@ function recogerObjeto(elemento){
     elemento.dataset.recogido = "true";
     elemento.style.display = "none";
     agregarInventario(imagen);
-    animarObjetoAlInventario(imagen, elemento, inicio, inventario.length - 1);
+    animarObjetoAlInventario(imagen, elemento, inicio);
 
 }
 
@@ -3319,78 +3516,90 @@ document
 
 function actualizarInventario(){
 
-    const slots =
-    document.querySelectorAll(
-        ".slotInventario"
-    );
+    const slots = document.querySelectorAll(".slotInventario");
 
     slots.forEach(slot=>{
 
-        slot.innerHTML = "";
-        slot.classList.remove("llaveAmarillaSeleccionada");
+        const configuracion = configuracionSlotsInventario.find(
+            elemento=>elemento.id === slot.dataset.itemId
+        );
 
-    });
+        if(!configuracion){
+            throw new Error(
+                `No hay una configuración para la ranura ${slot.dataset.itemId}.`
+            );
+        }
 
-    inventario.forEach((item,index)=>{
+        slot.replaceChildren();
+        slot.classList.remove("llaveAmarillaSeleccionada","vacio");
 
-        if(index < slots.length){
+        if(slot.dataset.consumido === "true"){
+            slot.classList.add("consumido");
+            return;
+        }
 
-            const slot = slots[index];
-            slot.innerHTML =
+        slot.classList.remove("consumido");
+        const tieneObjeto = inventario.includes(configuracion.imagen);
+        if(!tieneObjeto){
+            slot.classList.add("vacio");
+        }
 
-            `<img src="${item}"
-            style="
-            width:100%;
-            height:100%;
-            object-fit:contain;
-            ">`;
+        const imagen = document.createElement("img");
+        imagen.src = tieneObjeto
+            ? configuracion.imagen
+            : configuracion.silueta;
+        imagen.alt = tieneObjeto ? configuracion.nombre : "";
+        imagen.className = tieneObjeto
+            ? "imagenInventario"
+            : "siluetaInventario";
 
-            if(item === imagenLlaveAmarilla){
-                const imagenLlave = slot.querySelector("img");
-                imagenLlave.setAttribute("role","button");
-                imagenLlave.setAttribute("tabindex","0");
-                imagenLlave.setAttribute("aria-label","Llave amarilla");
-                imagenLlave.setAttribute(
-                    "aria-pressed",
-                    String(llaveAmarillaOculta)
-                );
+        if(!tieneObjeto){
+            imagen.setAttribute("aria-hidden","true");
+        }
 
-                if(llaveAmarillaOculta){
-                    slot.classList.add("llaveAmarillaSeleccionada");
-                    imagenLlave.style.display = "none";
-                }
+        slot.appendChild(imagen);
 
-                const seleccionarLlave = ()=>{
-                    llaveAmarillaOculta = true;
-                    slot.classList.add("llaveAmarillaSeleccionada");
-                    imagenLlave.style.display = "none";
-                    imagenLlave.setAttribute(
-                        "aria-pressed",
-                        "true"
-                    );
-                };
+        if(configuracion.imagen === imagenLlaveAmarilla && tieneObjeto){
+            imagen.setAttribute("role","button");
+            imagen.setAttribute("tabindex","0");
+            imagen.setAttribute("aria-label","Llave amarilla");
+            imagen.setAttribute(
+                "aria-pressed",
+                String(llaveAmarillaOculta)
+            );
 
-                imagenLlave.addEventListener("click",seleccionarLlave);
-                imagenLlave.addEventListener("keydown",event=>{
-                    if(event.key === "Enter" || event.key === " "){
-                        event.preventDefault();
-                        seleccionarLlave();
-                    }
-                });
+            if(llaveAmarillaOculta){
+                slot.classList.add("llaveAmarillaSeleccionada");
+                imagen.style.display = "none";
             }
 
+            const seleccionarLlave = ()=>{
+                llaveAmarillaOculta = true;
+                slot.classList.add("llaveAmarillaSeleccionada");
+                imagen.style.display = "none";
+                imagen.setAttribute("aria-pressed","true");
+            };
+
+            imagen.addEventListener("click",seleccionarLlave);
+            imagen.addEventListener("keydown",event=>{
+                if(event.key === "Enter" || event.key === " "){
+                    event.preventDefault();
+                    seleccionarLlave();
+                }
+            });
         }
 
     });
 
 }
 
+actualizarInventario();
+
 const imagenesIntro = [
 
-    "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/2-comic-inicio.png",
-    "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/3-comic-inicio.png",
-    "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/4-comic-inicio.png",
-    "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/5-comic-inicio.png"
+    "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/Pagina2-comic-inicio.PNG",
+    "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/Pagina3-comic-inicio.PNG",
+    "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/cutscene/Pagina4-comic-inicio.PNG"
 ];
 
 let paginaActual = 0;
@@ -3614,16 +3823,13 @@ window.addEventListener("message",(event)=>{
     estado.llave = true;
     hoverPuerta.style.display = "block";
     puertaBtn.style.display = "block";
-    const imagenLlaveAzul =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/llave_azul.png";
     agregarInventario(
         imagenLlaveAzul
     );
     animarObjetoAlInventario(
         imagenLlaveAzul,
         frisoPuzzleFrame,
-        posicionAnimacionEnCentro(frisoPuzzleFrame),
-        inventario.length - 1
+        posicionAnimacionEnCentro(frisoPuzzleFrame)
     );
 
 });
@@ -3775,12 +3981,13 @@ frisoHoverArea.addEventListener("click",()=>{
     }
 
     estado.frisoAbierto = true;
+    consumirInventario(imagenTijeras);
     baseFriso.addEventListener("load",()=>{
         ajustarAcertijoFriso();
         frisoPuzzleTrigger.style.display="block";
     },{once:true});
     baseFriso.src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-abierto.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-friso-abierto.png";
     baseFriso.alt = "Friso abierto";
     hoverFriso.style.opacity="0";
     hoverFriso.style.display="none";
@@ -3808,6 +4015,7 @@ function terminarJuego(){
         return;
     }
 
+    consumirInventario(imagenLlaveAmarilla);
     estado.juegoTerminado = true;
     fade.style.transition = "opacity 1s ease";
     fade.style.opacity = "1";
@@ -3838,8 +4046,9 @@ puertaBtn.addEventListener("click",()=>{
 
     if(!estado.puertaAbierta){
         estado.puertaAbierta = true;
+        consumirInventario(imagenLlaveAzul);
         basePuerta.src =
-            "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-abierta.png";
+            "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared3-puerta-abierta.png";
         basePuerta.alt = "Puerta abierta";
         hoverPuerta.style.opacity="0";
         hoverPuerta.style.display="none";
@@ -3992,6 +4201,29 @@ window.addEventListener("message",(event)=>{
         return;
     }
 
+    if(event.data.type === "puzzle5-item-used"){
+        const idsObjetosBalanza = [
+            "celular",
+            "escultura",
+            "chica",
+            "certificado",
+            "profesor",
+            "medalla"
+        ];
+        const configuracion = configuracionSlotsInventario.find(
+            item=>item.id === event.data.id &&
+                idsObjetosBalanza.includes(item.id)
+        );
+
+        if(!configuracion){
+            console.error("La balanza informó un objeto no válido.");
+            return;
+        }
+
+        consumirInventario(configuracion.imagen);
+        return;
+    }
+
     if(event.data.type === "puzzle5-complete"){
         estado.balanzaResuelta = true;
         return;
@@ -4010,8 +4242,7 @@ window.addEventListener("message",(event)=>{
     animarObjetoAlInventario(
         imagenLlaveAmarilla,
         balancePuzzleFrame,
-        posicionAnimacionEnCentro(balancePuzzleFrame),
-        inventario.length - 1
+        posicionAnimacionEnCentro(balancePuzzleFrame)
     );
     puertaFinalBtn.style.display = "block";
 
@@ -4072,7 +4303,7 @@ mochilaBtn.addEventListener("click",()=>{
 
     estado.mochila = true;
     document.getElementById("fondoCasilleros").src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-tijeras-ventana.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-tijeras-ventana.png";
 
     mochilaHover.style.opacity="0";
     mochilaHover.style.display="none";
@@ -4090,15 +4321,12 @@ tijerasBtn.addEventListener("click",()=>{
     }
 
     estado.tijeras = true;
-    const imagenTijeras =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Objetos de los fondos/tijera.png";
     const inicioTijeras = tijerasBtn.getBoundingClientRect();
     agregarInventario(imagenTijeras);
     animarObjetoAlInventario(
         imagenTijeras,
         tijerasBtn,
-        inicioTijeras,
-        inventario.length - 1
+        inicioTijeras
     );
 
     hoverFriso.style.display="block";
@@ -4111,7 +4339,7 @@ tijerasBtn.addEventListener("click",()=>{
     mochilaHover.style.display="none";
     mochilaBtn.style.display="none";
     document.getElementById("fondoCasilleros").src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
 
 });
 
@@ -4490,7 +4718,7 @@ const pin = document.getElementById("pin").value;
 
 // cambia visualmente al pulsar
 document.getElementById("lockImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-hover.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-hover.png";
 
 setTimeout(()=>{
 
@@ -4502,7 +4730,7 @@ document.getElementById("homeScreen").classList.remove("hidden");
 }else{
 
 document.getElementById("lockImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-contrasna-incorresta.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-bloqueada-contrasna-incorresta.png";
 
 }
 
@@ -4586,7 +4814,7 @@ const redFlagPairs = [
     }
 ];
 
-const redFlagMatchPhases = [[0,1],[2,3],[4]];
+const redFlagMatchPhases = redFlagPairs.map((_,index)=>[index]);
 const matchingStage =
 document.getElementById("redFlagMatchStage");
 const matchFlagsContainer =
@@ -4597,7 +4825,23 @@ const matchedRedFlags = new Set();
 let matchingPuzzleStarted = false;
 let matchingPuzzleCompleted = false;
 let matchingPhase = 1;
-let selectedMatchFlag = null;
+let shuffledExplanationOrder = [];
+
+function shuffleRedFlagIndices(){
+
+    const indices = redFlagPairs.map((_,index)=>index);
+
+    for(let i=indices.length - 1; i>0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i],indices[j]] = [indices[j],indices[i]];
+    }
+
+    if(indices.every((index,position)=>index === position)){
+        [indices[0],indices[1]] = [indices[1],indices[0]];
+    }
+
+    return indices;
+}
 
 function renderRedFlagMatching(){
 
@@ -4611,32 +4855,35 @@ function renderRedFlagMatching(){
     matchChoicesContainer.innerHTML = "";
 
     if(matchingPuzzleCompleted){
-        document.getElementById("matchTitle").textContent =
-            "¡Acertijo completado!";
+        document.getElementById("matchTitle").classList.add("hidden");
         document.getElementById("matchInstruction").textContent =
             "Ahora regresa y checa la mochila.";
+        document.getElementById("matchInstruction")
+            .classList.add("completionMessage");
+        document.querySelector(".matchLayout").classList.add("hidden");
+        document.getElementById("volverTelefono").classList.remove("hidden");
+        matchingStage.classList.add("completed");
+        matchingStage.scrollTop = 0;
+        document.getElementById("acertijoTelefono")
+            .classList.add("completionMode");
         progress.textContent = "";
         feedback.textContent = "";
         return;
     }
 
     document.getElementById("matchTitle").textContent =
-        "Une cada red flag con su explicación";
+        "Une la red flag con su explicación";
     document.getElementById("matchInstruction").textContent =
-        "Selecciona un mensaje y luego la explicación que le corresponde.";
-    progress.textContent = matchingPhase === 1
-        ? "Parte 1 de 3: relaciona las primeras dos red flags."
-        : matchingPhase === 2
-            ? "Parte 2 de 3: relaciona las siguientes dos red flags."
-            : "Parte 3 de 3: relaciona la última red flag.";
+        "Elige la explicación que corresponde a la red flag mostrada.";
+    progress.textContent =
+        `Red flag ${matchingPhase} de ${redFlagMatchPhases.length}.`;
 
     phaseIds.forEach(index=>{
         if(matchedRedFlags.has(index)){
             return;
         }
 
-        const flag = document.createElement("button");
-        flag.type = "button";
+        const flag = document.createElement("div");
         flag.className = "matchFlag";
         const flagText = document.createElement("span");
         flagText.className = "matchFlagText";
@@ -4644,47 +4891,29 @@ function renderRedFlagMatching(){
         flagTextContent.textContent = redFlagPairs[index].message;
         flagText.appendChild(flagTextContent);
         flag.appendChild(flagText);
-        flag.setAttribute("aria-pressed",String(selectedMatchFlag === index));
-
-        if(selectedMatchFlag === index){
-            flag.classList.add("selected");
-        }
-
-        flag.addEventListener("click",()=>{
-            selectedMatchFlag = index;
-            feedback.textContent =
-                "Ahora elige la explicación correspondiente.";
-            renderRedFlagMatching();
-        });
 
         matchFlagsContainer.appendChild(flag);
     });
 
-    redFlagPairs.forEach((pair,index)=>{
+    shuffledExplanationOrder.forEach(index=>{
         if(matchedRedFlags.has(index)){
             return;
         }
 
+        const pair = redFlagPairs[index];
         const explanation = document.createElement("button");
         explanation.type = "button";
         explanation.className = "matchExplanation";
         explanation.textContent = pair.explanation;
         explanation.setAttribute("aria-pressed","false");
         explanation.addEventListener("click",()=>{
-            if(selectedMatchFlag === null){
-                feedback.textContent =
-                    "Primero selecciona una red flag.";
-                return;
-            }
-
-            if(selectedMatchFlag !== index){
+            if(index !== phaseIds[0]){
                 feedback.textContent =
                     "Esa explicación no corresponde. Inténtalo otra vez.";
                 return;
             }
 
             matchedRedFlags.add(index);
-            selectedMatchFlag = null;
             feedback.textContent = "¡Correcto!";
 
             const phaseComplete = redFlagMatchPhases[matchingPhase - 1]
@@ -4712,6 +4941,9 @@ function renderRedFlagMatching(){
 function iniciarAcertijoRedFlags(){
 
     matchingPuzzleStarted = true;
+    matchingPhase = 1;
+    shuffledExplanationOrder = shuffleRedFlagIndices();
+    matchedRedFlags.clear();
     document.querySelector(".phoneSelection").classList.add("hidden");
     document.getElementById("redFlagSelectionInstruction")
         .classList.add("hidden");
@@ -4725,10 +4957,15 @@ function completarAcertijoRedFlags(){
     matchingPuzzleCompleted = true;
     estado.telefono = true;
     document.getElementById("fondoCasilleros").src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/Fondos/Habitacion1/habitacion1-pared2-casilleros-ventana-telefono.png";
     mochilaHover.style.display = "block";
     mochilaBtn.style.display = "block";
     renderRedFlagMatching();
+    window.setTimeout(()=>{
+        const phonePuzzle = document.getElementById("acertijoTelefono");
+        phonePuzzle.style.display = "none";
+        phonePuzzle.classList.remove("completionMode");
+    },5000);
 
 }
 
@@ -4773,7 +5010,7 @@ document
 .addEventListener("click",()=>{
 
 document.getElementById("homeImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-hover.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-hover.png";
 
 setTimeout(()=>{
 
@@ -4789,7 +5026,7 @@ document
 .addEventListener("click",()=>{
 
 document.getElementById("homeImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-whasap-hover.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-whasap-hover.png";
 
 setTimeout(()=>{
 
@@ -4804,7 +5041,7 @@ document
 .addEventListener("click",()=>{
 
 document.getElementById("popupImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-pop-up-hover.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio-teams-pop-up-hover.png";
 
 setTimeout(()=>{
 
@@ -4812,7 +5049,7 @@ document.getElementById("popup")
 .classList.add("hidden");
 
 document.getElementById("homeImage").src =
-"https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio.png";
+"https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle2-chat/celular-pantalla-inicio.png";
 
 },120);
 
@@ -4823,21 +5060,21 @@ document.querySelectorAll(".imgVolver").forEach(boton => {
     boton.addEventListener("mousedown", () => {
         
         boton.src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar-hover.png";
 
     });
 
     boton.addEventListener("mouseup", () => {
 
         boton.src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png";
 
     });
 
     boton.addEventListener("mouseleave", () => {
 
         boton.src =
-        "https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png";
+        "https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/UI/Botones/boton-regresar.png";
 
     });
     

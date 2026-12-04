@@ -28,7 +28,7 @@ body{
 #board{
     position:absolute;
 
-    left:50%;
+    left:25%;
     top:174px;
     transform:translateX(-50%);
     
@@ -79,7 +79,7 @@ svg{
 
 #hotspotReiniciar{
     position:absolute;
-    left:50%;
+    left:25%;
     top:770px;
     width:360px;
     height:90px;
@@ -98,11 +98,11 @@ svg{
     width:1920px;
     height:1080px;
 
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3.png");
     background-color:transparent;
     background-size:79%;
     background-repeat:no-repeat;
-    background-position:top center;
+    background-position:calc(50% - 480px) top;
 
     margin:0;
 
@@ -116,7 +116,7 @@ svg{
 #status{
     position:absolute;
 
-    left:50%;
+    left:25%;
     top:40px;
 
     width:400px;
@@ -139,17 +139,113 @@ svg{
 
     z-index:5;
 
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-mensaje-perdiste.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-mensaje-perdiste.png");
     background-size:79%;
-    background-position:top center;
+    background-position:calc(50% - 480px) top;
     background-repeat:no-repeat;
     background-color:white;
+}
+
+#dialoguePanel{
+    position:absolute;
+    top:0;
+    left:960px;
+    width:960px;
+    height:1080px;
+    z-index:30;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    padding:72px;
+    border-left:8px solid #382d22;
+    background:linear-gradient(145deg,#f2e7d0,#d7c7a8);
+}
+
+#dialogueInstruction{
+    position:absolute;
+    top:64px;
+    left:72px;
+    right:72px;
+    margin:0;
+    color:#382d22;
+    font-size:clamp(24px, 2vw, 36px);
+    font-weight:700;
+    line-height:1.25;
+    text-align:center;
+}
+
+#dialogueBox{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:32px;
+    width:100%;
+    min-height:460px;
+    max-height:85%;
+    box-sizing:border-box;
+    padding:56px;
+    border:5px solid #382d22;
+    border-radius:24px;
+    background:#fffaf0;
+    box-shadow:0 18px 48px #0005;
+    color:#211d18;
+    transition:opacity .18s ease, transform .18s ease;
+}
+
+#dialogueBox.changing{
+    opacity:0;
+    transform:translateY(12px);
+}
+
+#dialogueSpeaker{
+    align-self:flex-start;
+    padding:12px 24px;
+    border-radius:999px;
+    background:#27364c;
+    color:white;
+    font-size:clamp(26px, 2.1vw, 38px);
+    font-weight:700;
+}
+
+#dialogueSpeaker.alumna{
+    background:#a35b36;
+}
+
+#dialogueText{
+    margin:0;
+    font-size:clamp(30px, 2.3vw, 42px);
+    line-height:1.45;
+    overflow-wrap:anywhere;
+}
+
+#dialogueNext{
+    align-self:flex-end;
+    min-width:190px;
+    margin:8px 0 0;
+    padding:14px 28px;
+    border:3px solid #382d22;
+    border-radius:999px;
+    background:#f4d36b;
+    color:#211d18;
+    font-size:clamp(24px, 1.8vw, 34px);
+    font-weight:700;
+    cursor:pointer;
+}
+
+#dialogueNext:hover:not(:disabled){
+    background:#e8c252;
+}
+
+#dialogueNext:disabled{
+    opacity:.55;
+    cursor:default;
 }
 
 #btnContinuar{
     position:absolute;
 
-    left:1098px;
+    left:618px;
     top:20px;
 
     width:160px;
@@ -170,7 +266,7 @@ svg{
 }
 
 .hover-reiniciar{
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-perdiste-hover.png") !important;
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-perdiste-hover.png") !important;
 }
 
 .ficha{
@@ -183,7 +279,7 @@ svg{
 }
 
 body.hover-reiniciar-juego #gameContainer{
-    background-image:url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-hover.png");
+    background-image:url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-hover.png");
 }
 
 </style>
@@ -212,6 +308,15 @@ body.hover-reiniciar-juego #gameContainer{
         ></button>
     </div>
 
+    <section id="dialoguePanel" aria-label="Conversación entre la alumna y el profesor">
+        <p id="dialogueInstruction">Selecciona un cuadro para empezar a jugar.</p>
+        <div id="dialogueBox" role="group" aria-label="Diálogo actual">
+            <span id="dialogueSpeaker">Profesor:</span>
+            <p id="dialogueText" aria-live="polite" aria-atomic="true">Antes de que te vayas, quería hablar contigo. He estado revisando las participaciones del grupo y hay ciertos estudiantes que podrían beneficiarse de una evaluación más flexible. Tú eres una de esas personas.</p>
+            <button id="dialogueNext" type="button">Siguiente</button>
+        </div>
+    </section>
+
 </div>
 
 <script>
@@ -224,6 +329,9 @@ let playerTurn = true;
 let level = 1;
 let playerMoves = 0;
 let gameOver = false;
+let playerInputEnabled = true;
+let waitingForCpuTurn = false;
+let dialogueTransition = null;
 
 const boardElement = document.getElementById("board");
 const statusElement = document.getElementById("status");
@@ -231,6 +339,92 @@ const restartButton = document.getElementById("hotspotReiniciar");
 const keyPickupButton = document.getElementById("btnContinuar");
 const defeatScreen = document.getElementById("pantallaDerrota");
 const gameContainer = document.getElementById("gameContainer");
+const dialogueBox = document.getElementById("dialogueBox");
+const dialogueSpeaker = document.getElementById("dialogueSpeaker");
+const dialogueText = document.getElementById("dialogueText");
+const dialogueNextButton = document.getElementById("dialogueNext");
+const dialogueInstruction =
+    document.getElementById("dialogueInstruction");
+
+const dialogueLines = [
+    {
+        speaker:"Profesor:",
+        text:"Antes de que te vayas, quería hablar contigo. He estado revisando las participaciones del grupo y hay ciertos estudiantes que podrían beneficiarse de una evaluación más flexible. Tú eres una de esas personas."
+    },
+    {
+        speaker:"Alumna:",
+        text:"Gracias, profesor. Aunque no estoy segura de haber hecho algo especial para merecerlo."
+    },
+    {
+        speaker:"Profesor:",
+        text:"No todos aprovechan las oportunidades cuando se les presentan. Por eso me gustaría que nos reuniéramos fuera del horario de clases para conversar con más calma. Creo que podría ayudarte mucho en la materia."
+    },
+    {
+        speaker:"Alumna:",
+        text:"No sé si pueda... tengo otras actividades después de clases."
+    },
+    {
+        speaker:"Profesor:",
+        text:"Entiendo, pero sería una pena que perdieras una oportunidad que otros estudiantes desearían tener. Además, yo estoy haciendo el esfuerzo de dedicarte tiempo extra porque considero que tienes potencial."
+    },
+    {
+        speaker:"Alumna:",
+        text:"Bueno... si cree que es importante para mi desempeño en la asignatura, intentaré hacer espacio y asistir."
+    },
+    {
+        speaker:"Profesor:",
+        text:"Perfecto, entonces te veo el jueves después de clases. Así podremos hablar con más tranquilidad y sin interrupciones."
+    }
+];
+
+function mostrarDialogo(indice){
+
+    const linea = dialogueLines[indice];
+
+    if(!linea){
+        return;
+    }
+
+    if(dialogueTransition !== null){
+        clearTimeout(dialogueTransition);
+    }
+
+    dialogueBox.classList.add("changing");
+    dialogueTransition = setTimeout(()=>{
+        dialogueSpeaker.textContent = linea.speaker;
+        dialogueSpeaker.classList.toggle(
+            "alumna",
+            linea.speaker === "Alumna:"
+        );
+        dialogueText.textContent = linea.text;
+        dialogueBox.classList.remove("changing");
+        dialogueTransition = null;
+    },180);
+
+}
+
+statusElement.textContent = `Nivel ${level} - Tu turno`;
+dialogueNextButton.disabled = true;
+
+dialogueNextButton.addEventListener("click",()=>{
+
+    if(!waitingForCpuTurn || gameOver){
+        return;
+    }
+
+    waitingForCpuTurn = false;
+    dialogueNextButton.disabled = true;
+    statusElement.textContent = `Nivel ${level} - Turno del profesor`;
+    if(playerMoves === 1){
+        mostrarDialogo(2);
+    }else if(playerMoves === 2){
+        mostrarDialogo(4);
+    }else if(playerMoves === 3){
+        mostrarDialogo(6);
+    }
+    setTimeout(cpuTurn,600);
+
+});
 
 function ajustarEscalaJuego(){
     const scale = Math.min(
@@ -249,7 +443,7 @@ restartButton.addEventListener("click",()=>{
         document.body.classList.add("hover-reiniciar-juego");
     }else{
         defeatScreen.style.backgroundImage =
-            'url("https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-perdiste-hover.png")';
+            'url("https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/cuadricula-puzzle3-perdiste-hover.png")';
     }
     setTimeout(()=>window.location.reload(),180);
 });
@@ -284,11 +478,16 @@ function playerMove(index){
 
     if(gameOver) return;
     if(!playerTurn) return;
+    if(!playerInputEnabled) return;
     if(board[index] !== "") return;
 
     placeMark(index,"X");
 
     playerMoves++;
+    if(playerMoves === 1){
+        dialogueInstruction.hidden = true;
+    }
+    playerInputEnabled = false;
 
     if(checkWinner("X") && level < 3){
     winScreen();
@@ -311,8 +510,23 @@ function playerMove(index){
     }
 
     playerTurn = false;
-
-    setTimeout(cpuTurn,600);
+    waitingForCpuTurn = true;
+    dialogueNextButton.disabled = false;
+    if(playerMoves === 1){
+        statusElement.textContent =
+            "Turno del profesor. Pulsa Siguiente.";
+        mostrarDialogo(1);
+    }else if(playerMoves === 2){
+        statusElement.innerHTML =
+            "⚠ Nivel 2: El profesor juega dos veces por turno<br>" +
+            "Pulsa Siguiente para continuar.";
+        mostrarDialogo(3);
+    }else if(playerMoves === 3){
+        statusElement.innerHTML =
+            "⚠ Nivel 3: El profesor juega tres veces por turno<br>" +
+            "Pulsa Siguiente para continuar.";
+        mostrarDialogo(5);
+    }
 }
 
 function placeMark(index,mark){
@@ -326,7 +540,7 @@ function placeMark(index,mark){
 
         cell.innerHTML = `
             <img
-                src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/icono-alumna.png"
+                src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/icono-alumna.png"
                 class="ficha">
         `;
 
@@ -334,7 +548,7 @@ function placeMark(index,mark){
 
         cell.innerHTML = `
             <img
-                src="https://raw.githubusercontent.com/marystar102-rgb/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/icono-profe.png"
+                src="https://raw.githubusercontent.com/Ury26/Dise-o-interactivo-IV/main/Assets_scaperoom/Bocetos/puzzle3-gato-imposible/icono-profe.png"
                 class="ficha">
         `;
     }
@@ -377,6 +591,9 @@ function cpuTurn(){
     }else{
 
         gameOver = true;
+        playerInputEnabled = false;
+        waitingForCpuTurn = false;
+        dialogueNextButton.hidden = true;
 
         statusElement.innerHTML = `
             <div style="color:#ff5555;font-size:28px;font-weight:bold;">
@@ -414,6 +631,7 @@ function cpuTurn(){
 }
 
     playerTurn = true;
+    playerInputEnabled = true;
 
     statusElement.textContent =
     `Nivel ${level} - Tu turno`;
@@ -524,6 +742,8 @@ function checkWinner(symbol){
 function winScreen(){
 
     gameOver = true;
+    playerInputEnabled = false;
+    dialogueNextButton.hidden = true;
 
     statusElement.innerHTML = `
         <div style="color:#4ade80;font-size:28px;font-weight:bold;">
@@ -536,6 +756,8 @@ function winScreen(){
 function loseScreen(){
 
     gameOver = true;
+    playerInputEnabled = false;
+    dialogueNextButton.hidden = true;
     document.getElementById("status").style.display = "none";
     document.body.style.backgroundColor = "";
     document.getElementById("pantallaDerrota")
